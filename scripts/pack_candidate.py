@@ -12,12 +12,16 @@ def pack_candidate(destination, env):
     source = Path(__file__).resolve().parents[1]
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        for name in ('package.json', 'CHANGELOG.md', 'MIGRATION.md', 'README.md'):
+        for name in ('package.json', 'CHANGELOG.md', 'MIGRATION.md', 'README.md', 'LICENSE', 'NOTICE.md'):
             shutil.copyfile(source / name, stage / name)
         manifest = stage / 'package.json'
         metadata = json.loads(manifest.read_text())
-        if metadata.get('private') is not True or metadata.get('license') != 'UNLICENSED':
+        if metadata.get('private') is not True or metadata.get('license') != 'MIT':
             raise ValueError('Expected private review package')
+        if metadata.get('author') != 'OSADHO Engineering' or 'publishConfig' in metadata:
+            raise ValueError('Unexpected author or publishing configuration')
+        if metadata['scripts'].get('prepublishOnly') != '''node -e "throw Error('Local evaluation only')"''':
+            raise ValueError('Publication blocker missing')
         metadata['scripts'] = {'prepublishOnly': metadata['scripts']['prepublishOnly']}
         del metadata['devDependencies']
         manifest.write_text(json.dumps(metadata, indent=2) + '\n')

@@ -1,11 +1,13 @@
 {
   "name": "@osadho/date-time",
-  "version": "0.1.5-preview.0",
+  "version": "0.1.5-preview.1",
   "description": "Strict calendar, clock and scheduling primitives",
   "files": [
     "dist",
     "CHANGELOG.md",
-    "MIGRATION.md"
+    "MIGRATION.md",
+    "LICENSE",
+    "NOTICE.md"
   ],
   "engines": {
     "node": ">=20"
@@ -61,5 +63,6 @@
     "react": "19.3.1"
   },
   "private": true,
-  "license": "UNLICENSED"
+  "license": "MIT",
+  "author": "OSADHO Engineering"
 }

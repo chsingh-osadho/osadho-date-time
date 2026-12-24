@@ -1,6 +1,6 @@
 # OSADHO date and time
 
-A local TypeScript preview for validating dates, resolving wall times in named zones and formatting deadlines. Publication is disabled. No distribution license has been granted.
+A local TypeScript preview for validating dates, resolving wall times in named zones and formatting deadlines. Publication is disabled. Copyright (c) 2026 OSADHO. Licensed under the [MIT License](LICENSE). See [attribution and third-party notices](NOTICE.md).
 
 ## Try it locally
 
