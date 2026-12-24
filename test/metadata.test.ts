@@ -35,3 +35,10 @@ test("MIT notice and engineering attribution ship with the preview", () => {
   assert.ok(manifest.files.includes("NOTICE.md"));
   assert.match(read("NOTICE.md"), /IANA/);
 });
+
+test("repository metadata points to the approved public destination", () => {
+  assert.deepEqual(manifest.repository, {
+    type: "git",
+    url: "git+https://github.com/chsingh-osadho/osadho-date-time.git",
+  });
+});

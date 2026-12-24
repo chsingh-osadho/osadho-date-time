@@ -1,3 +1,7 @@
+# 0.1.5-preview.2 Repository identity
+
+Record the planned GitHub destination and add a manual review-only build. No runtime changes. Publication remains disabled.
+
 # 0.1.5-preview.1 Licensing and attribution
 
 Include the MIT license and attribution notices in source and review archives. Publication remains disabled. No runtime changes.

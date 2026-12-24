@@ -1,6 +1,6 @@
 {
   "name": "@osadho/date-time",
-  "version": "0.1.5-preview.1",
+  "version": "0.1.5-preview.2",
   "description": "Strict calendar, clock and scheduling primitives",
   "files": [
     "dist",
@@ -64,5 +64,9 @@
   },
   "private": true,
   "license": "MIT",
-  "author": "OSADHO Engineering"
+  "author": "OSADHO Engineering",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chsingh-osadho/osadho-date-time.git"
+  }
 }

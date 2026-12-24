@@ -2,6 +2,8 @@
 
 A local TypeScript preview for validating dates, resolving wall times in named zones and formatting deadlines. Publication is disabled. Copyright (c) 2026 OSADHO. Licensed under the [MIT License](LICENSE). See [attribution and third-party notices](NOTICE.md).
 
+The planned GitHub destination is `chsingh-osadho/osadho-date-time` on `main`. The local workflow only verifies a candidate build.
+
 ## Try it locally
 
 Use Node 24 with full Intl data and npm 11. Run the following from the checkout root.
