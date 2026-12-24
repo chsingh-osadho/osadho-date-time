@@ -12,7 +12,7 @@ def pack_candidate(destination, env):
     source = Path(__file__).resolve().parents[1]
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        for name in ('package.json', 'CHANGELOG.md', 'MIGRATION.md', 'README.md', 'LICENSE', 'NOTICE.md'):
+        for name in ('package.json', 'CHANGELOG.md', 'MIGRATION.md', 'README.md', 'LICENSE', 'NOTICE.md', 'SECURITY.md'):
             shutil.copyfile(source / name, stage / name)
         manifest = stage / 'package.json'
         metadata = json.loads(manifest.read_text())

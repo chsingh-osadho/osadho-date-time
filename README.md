@@ -4,6 +4,8 @@ A local TypeScript preview for validating dates, resolving wall times in named z
 
 The planned GitHub destination is `chsingh-osadho/osadho-date-time` on `main`. The local workflow only verifies a candidate build.
 
+See the [security policy](SECURITY.md) for private reporting instructions and response targets.
+
 ## Try it locally
 
 Use Node 24 with full Intl data and npm 11. Run the following from the checkout root.

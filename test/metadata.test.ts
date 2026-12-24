@@ -42,3 +42,21 @@ test("repository metadata points to the approved public destination", () => {
     url: "git+https://github.com/chsingh-osadho/osadho-date-time.git",
   });
 });
+
+test("review archive includes the private reporting policy", () => {
+  const policy = read("SECURITY.md");
+  assert.ok(manifest.files.includes("SECURITY.md"));
+  assert.ok(read("README.md").includes("](SECURITY.md)"));
+  for (const term of [
+    "GitHub Private Vulnerability Reporting",
+    "chsingh-osadho/osadho-date-time/security/advisories/new",
+    "OSADHO Engineering",
+    "3 business days",
+    "7 business days",
+    "latest stable release",
+    "current candidate",
+    "no bug bounty",
+  ]) {
+    assert.ok(policy.includes(term), term);
+  }
+});

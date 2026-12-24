@@ -32,14 +32,14 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          echo 'd69cf8ac50271f8322cfd03643734c8b4f6223738eb98f55a3119dca1df4dbdb  package-lock.json' | shasum -a 256 -c -
-          grep -Fq '# 0.1.5-preview.2 ' CHANGELOG.md
-          grep -Fq '# 0.1.5-preview.2 ' MIGRATION.md
+          echo '036c3a64fc4c5b05f876d5ec1ccbba3f1f50bcf58f3aeb2b889d1f083e6307c0  package-lock.json' | shasum -a 256 -c -
+          grep -Fq '# 0.1.5-preview.3 ' CHANGELOG.md
+          grep -Fq '# 0.1.5-preview.3 ' MIGRATION.md
           npm ci --ignore-scripts --no-audit --no-fund
           npm test
           output=$(mktemp -d "$RUNNER_TEMP/review.XXXXXXXX")
           script="$PWD/scripts/pack_candidate.py"
           cd "$output"
           python3 "$script"
-          echo 'a9787c1c4b8db9497aa1d780a6728845a007f78ef11fe953af37e9a601d80907  osadho-date-time-0.1.5-preview.2.tgz' | shasum -a 256 -c -
+          echo '3dfa3cb92f2a4f617070dd0efb9613a779a908bba9ea22b1b81ab158b077095f  osadho-date-time-0.1.5-preview.3.tgz' | shasum -a 256 -c -
           echo "Review only · $GITHUB_REPOSITORY · $GITHUB_WORKFLOW_REF · $GITHUB_SHA · run $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT · publication disabled" >> "$GITHUB_STEP_SUMMARY"

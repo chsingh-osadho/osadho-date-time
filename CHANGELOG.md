@@ -1,3 +1,7 @@
+# 0.1.5-preview.3 Private reporting policy
+
+Include the security policy in the source and review archives. No runtime or publication changes.
+
 # 0.1.5-preview.2 Repository identity
 
 Record the planned GitHub destination and add a manual review-only build. No runtime changes. Publication remains disabled.
