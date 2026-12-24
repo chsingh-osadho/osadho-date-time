@@ -1,0 +1,44 @@
+name: Date-time verification (publication disabled)
+'on':
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Reviewed full main commit SHA
+        type: string
+        required: true
+
+permissions:
+  contents: read
+concurrency: date-time-verify
+jobs:
+  review:
+    if: >-
+      github.repository == 'chsingh-osadho/osadho-date-time' &&
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      github.sha == inputs.revision
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.14.1'
+      - name: Check candidate and rebuild without publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo '036c3a64fc4c5b05f876d5ec1ccbba3f1f50bcf58f3aeb2b889d1f083e6307c0  package-lock.json' | shasum -a 256 -c -
+          grep -Fq '# 0.1.5-preview.3 ' CHANGELOG.md
+          grep -Fq '# 0.1.5-preview.3 ' MIGRATION.md
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+          output=$(mktemp -d "$RUNNER_TEMP/review.XXXXXXXX")
+          script="$PWD/scripts/pack_candidate.py"
+          cd "$output"
+          python3 "$script"
+          echo '3dfa3cb92f2a4f617070dd0efb9613a779a908bba9ea22b1b81ab158b077095f  osadho-date-time-0.1.5-preview.3.tgz' | shasum -a 256 -c -
+          echo "Review only · $GITHUB_REPOSITORY · $GITHUB_WORKFLOW_REF · $GITHUB_SHA · run $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT · publication disabled" >> "$GITHUB_STEP_SUMMARY"
